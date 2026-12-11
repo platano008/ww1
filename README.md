@@ -10,7 +10,7 @@ Ein schnelles Verteidigungsspiel im Ersten Weltkrieg, halb von oben gezeichnet. 
 
 - Jeder Abschuss bringt Mark. Im Laden (iPad rechts, Handy unten) kaufst du Ausbauten: Graben, MG-Posten, Artillerie in eigenen Stellungen, Mörser, Scharfschützen, Aufklärung (Baumposten, Fesselballon, Telefon), Sanitäter (Verbandsplatz bis Lazarett), Nachschub (Lager bis Feldbahn), Stacheldraht, Soldaten und Reparaturen. Alles lässt sich ohne Ende weiter ausbauen.
 - Eine Runde dauert bei gutem Spiel etwa eine halbe Stunde.
-- Der Graben beginnt als Erdloch und wird über Flechtwerk, Bretter-Graben, Beton-Graben und Bunker-Linie zur Stahlfestung. Jedes Spiel sieht etwas anders aus.
+- Der Graben hat 25 Ausbaustufen: vom Erdloch über Zickzack- und Schulterwehr-Gräben, Holz, Wellblech, Kalk und Beton bis zu Stahl, Kupfer, Dampf, Tesla, Kristall, Glut, Eis, Gold und dem Sternenwerk. Dabei ändert sich auch die Form. Jedes Spiel sieht etwas anders aus.
 - Finger aufs Feld halten: Alle MGs feuern dorthin.
 - Sperrfeuer antippen, dann aufs Feld tippen.
 - Ist der Stufen-Balken voll, wählst du einen von drei Zusatz-Ausbauten.
