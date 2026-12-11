@@ -230,7 +230,7 @@ const LADEN=[
  {id:'flick',n:()=>'Graben flicken',p:l=>Math.round(40*1.22**l),ok:()=>st.hp<st.hpMax-5,d:()=>'+35 % Zustand',f:()=>{st.hp=Math.min(st.hpMax,st.hp+st.hpMax*.35)}}];
 const kl=id=>st.kauf[id]||0;
 function ladenBauen(){const W=$('ware');W.innerHTML='';for(const a of LADEN){const b=document.createElement('button');b.className='karte';b.dataset.id=a.id;b.innerHTML='<span class="lv"></span><strong></strong><em></em><span class="k"></span>';b.onclick=()=>kaufen(a,b);W.appendChild(b)}ladenZeigen()}
-function kaufen(a,b){if(!st||!st.laeuft)return;const l=kl(a.id);if(a.ok&&!a.ok())return;const p=a.p(l);if(st.geld<p){toast('Zu wenig Geld');return}st.geld-=p;st.kauf[a.id]=l+1;a.f(l);if(b){b.classList.remove('kauf');void b.offsetWidth;b.classList.add('kauf')}ladenZeigen();hud()}
+function kaufen(a,b){if(!st||!st.laeuft)return;const l=kl(a.id);if(a.ok&&!a.ok())return;const p=a.p(l);if(st.geld<p){toast('Zu wenig Geld');return}st.geld-=p;st.kauf[a.id]=l+1;if(a.id!=='flick'){st.kp++;if(st.kp%6===0)banner('Der Feind verstärkt sich')}a.f(l);if(b){b.classList.remove('kauf');void b.offsetWidth;b.classList.add('kauf')}ladenZeigen();hud()}
 function ladenZeigen(){if(!st)return;for(const b of $('ware').children){const a=LADEN.find(x=>x.id===b.dataset.id),l=kl(a.id),p=a.p(l),ok=!a.ok||a.ok();b.querySelector('strong').textContent=a.n(l);b.querySelector('em').textContent=a.d(l);b.querySelector('.k').textContent=p+' Mark';b.querySelector('.lv').textContent=a.id==='rek'||a.id==='flick'?'':l?l:'';b.disabled=!ok;b.classList.toggle('kann',ok&&st.geld>=p);b.classList.toggle('arm',ok&&st.geld<p)}$('geld').textContent=Math.floor(st.geld)}
 /* Werte, die aus den Käufen folgen */
 const beobN=()=>kl('beob'),saniN=()=>kl('sani'),lagerN=()=>kl('lager');
@@ -290,7 +290,7 @@ function hinterland(D){
  sanZeichnen(D);lagerZeichnen(D)}
 
 let st;
-function neu(){weltNeu();st={xp:0,stufe:1,druck:1,gruppeY:WH/2,welle:0,hp:100,hpMax:100,plaetze:4,def:[],feinde:[],fx:[],shots:[],leichen:[],draht:[],mg:1,mgs:[],art:[],mor:[],sc:[],ersatz:[],mgDm:1,artDm:1,morDm:1,scDm:1,tier:0,geld:30,kauf:{},seed:R()*1e6|0,bau:null,zielen:null,moerser:0,mCd:3,gewehr:0,sand:0,maske:0,sani:0,feuerLv:0,feuerCd:0,feuerZiel:false,gas:null,spawnT:1.5,gasT:70,pzT:90,combo:0,comboT:0,laeuft:true,t:0,kills:0,lv:{}};for(let i=0;i<4;i++)rekrut();mgDazu(1);st.xpNeu=xpBedarf();grabenBauen(0,st.seed)}
+function neu(){weltNeu();st={xp:0,stufe:1,druck:1,gruppeY:WH/2,welle:0,hp:100,hpMax:100,plaetze:4,def:[],feinde:[],fx:[],shots:[],leichen:[],draht:[],kp:0,mg:1,mgs:[],art:[],mor:[],sc:[],ersatz:[],mgDm:1,artDm:1,morDm:1,scDm:1,tier:0,geld:30,kauf:{},seed:R()*1e6|0,bau:null,zielen:null,moerser:0,mCd:3,gewehr:0,sand:0,maske:0,sani:0,feuerLv:0,feuerCd:0,feuerZiel:false,gas:null,spawnT:1.5,gasT:70,pzT:90,combo:0,comboT:0,laeuft:true,t:0,kills:0,lv:{}};for(let i=0;i<4;i++)rekrut();mgDazu(1);st.xpNeu=xpBedarf();grabenBauen(0,st.seed)}
 const xpBedarf=()=>4+st.stufe*2.2;
 function rekrut(){const frei=SLOTY.slice(0,st.plaetze).findIndex((_,i)=>!st.def.some(d=>d.slot===i));if(frei<0)return false;const y=SLOTY[frei];st.def.push({slot:frei,hp:60,max:60,cd:R(),fl:0,dir:1,y,ty:y,wt:R()*2,ph:R()*9,lauf:0});return true}
 const pos=d=>[TX(d.y)+4,d.y];
@@ -308,7 +308,7 @@ const AUS=[
  {id:'fstark',n:'Mehr Geschütze',d:'Sperrfeuer stärker, lädt schneller',m:3,f:()=>st.feuerLv++},
  {id:'kasse',n:'Kriegskasse',d:'Sofort Geld für den nächsten Ausbau',m:999,f:()=>{st.geld+=60+st.stufe*30}},
  {id:'heil',n:'Ruhepause',d:'Graben und Männer erholen sich',m:999,f:()=>{st.hp=Math.min(st.hpMax,st.hp+st.hpMax*.4);for(const d of st.def)d.hp=d.max}}];
-const lv=id=>st.lv[id]||0,DRK=48,HPM=.32;
+const lv=id=>st.lv[id]||0,DRK=160,HPM=.32,KP=.15;
 function wahlZeigen(){const pool=AUS.filter(a=>(a.m?lv(a.id)<a.m:true)&&(!a.ok||a.ok()));const P=[];while(P.length<3&&pool.length)P.push(pool.splice(R()*pool.length|0,1)[0]);if(!P.length)return;st.wahl=1;const W=$('wkarten');W.innerHTML='';for(const a of P){const l=lv(a.id),b=document.createElement('button');b.className='wk';const d=Array.isArray(a.d)?a.d[Math.min(l,a.d.length-1)]:a.d;b.innerHTML=`<strong>${a.n}</strong><small>${a.m>1&&a.m<99?'Stufe '+(l+1)+' / '+a.m:a.id==='rek'?st.def.length+1+' / '+st.plaetze:''}</small><em>${d}</em>`;b.onclick=()=>{st.lv[a.id]=l+1;a.f();st.wahl=0;$('wahl').hidden=true;habe();hud()};W.appendChild(b)}$('wahl').hidden=false;W.firstChild.focus()}
 function habe(){if(!$('habe'))return;const N=AUS.filter(a=>lv(a.id)&&a.id!=='rep'&&a.id!=='rek'&&a.id!=='mg').map(a=>a.n+(a.m>1?' '+lv(a.id):''));$('habe').innerHTML=[`${st.def.length} Mann`,'MG '+st.mg,...N].map(s=>`<span>${s}</span>`).join('')}
 
@@ -317,8 +317,8 @@ function karten(){feuerKnopf();ladenZeigen()}
 /* ---------- Ablauf ---------- */
 const nah=e=>e.st==='nah';
 function step(dt){if(st.wahl)return;st.t+=dt;st.comboT=Math.max(0,st.comboT-dt);if(!st.comboT)st.combo=0;
- if(st.wahl)return;st.t+=0;const d0=st.druck|0;st.druck=1+st.t/DRK;if((st.druck|0)>d0)banner('Der Druck steigt');
- st.spawnT-=dt;if(st.spawnT<=0){st.gruppeY=clamp(st.gruppeY+(R()-.5)*360*WH/820,90,WH-90);const n=1+(R()*Math.min(5+st.druck*.35,1+st.druck/1.7)|0);for(let i=0;i<n;i++)spawn(neuerFeind());st.spawnT=Math.max(.4,3-st.druck*.28)+R()*.7}
+ if(st.wahl)return;st.t+=0;const d0=st.druck|0;st.druck=1+st.t/DRK+st.kp*KP;
+ st.spawnT-=dt;if(st.spawnT<=0){st.gruppeY=clamp(st.gruppeY+(R()-.5)*360*WH/820,90,WH-90);const n=1+(R()*Math.min(5+st.druck*.35,1+st.druck/1.7)|0);for(let i=0;i<n;i++)spawn(neuerFeind());st.spawnT=(Math.max(.4,3-st.druck*.28)+R()*.7)*(st.hp<st.hpMax*.3?1.8:1)}
  st.pzT-=dt;if(st.pzT<=0){st.pzT=Math.max(16,70-st.druck*2.5);spawn('pz');banner('Panzer!')}
  st.gasT-=dt;if(st.gasT<=0){st.gasT=50+R()*30;st.gas={x:WW,t:0};toast(st.maske?'Gas! Deine Männer setzen die Masken auf':'Gasangriff! Ohne Masken leiden deine Männer')}
  if(st.gas){st.gas.x-=26*dt;st.gas.t+=dt;if(st.gas.x<GX+50&&st.gas.x>-200&&!st.maske){for(const d of st.def)d.hp-=1.6*dt;st.hp-=.6*dt}if(st.gas.x<-300)st.gas=null}
