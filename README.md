@@ -8,9 +8,10 @@ Ein schnelles Verteidigungsspiel im Ersten Weltkrieg, halb von oben gezeichnet. 
 
 ## So geht's
 
-- Jeder Abschuss bringt Mark. Im Laden (iPad rechts, Handy unten) kaufst du Ausbauten: Graben ausbauen, MG-Posten, Artillerie, Soldaten, Stacheldraht und Reparaturen.
+- Jeder Abschuss bringt Mark. Im Laden (iPad rechts, Handy unten) kaufst du Ausbauten: Graben, MG-Posten, Artillerie in eigenen Stellungen, Mörser, Scharfschützen, Aufklärung (Baumposten, Fesselballon, Telefon), Sanitäter (Verbandsplatz bis Lazarett), Nachschub (Lager bis Feldbahn), Stacheldraht, Soldaten und Reparaturen. Alles lässt sich ohne Ende weiter ausbauen.
+- Eine Runde dauert bei gutem Spiel etwa eine halbe Stunde.
 - Der Graben beginnt als Erdloch und wird über Flechtwerk, Bretter-Graben, Beton-Graben und Bunker-Linie zur Stahlfestung. Jedes Spiel sieht etwas anders aus.
 - Finger aufs Feld halten: Alle MGs feuern dorthin.
 - Sperrfeuer antippen, dann aufs Feld tippen.
 - Ist der Stufen-Balken voll, wählst du einen von drei Zusatz-Ausbauten.
-- Zwei Finger: Sicht schieben und zoomen. Am PC: Mausrad und WASD oder Pfeiltasten.
+- Das ganze Schlachtfeld ist immer zu sehen, nichts muss verschoben werden.
